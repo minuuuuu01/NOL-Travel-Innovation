@@ -5,7 +5,7 @@
 // 로컬(uvicorn)에서는 화면과 백엔드가 같은 origin이라 빈 문자열(상대경로)로 충분하지만,
 // Netlify 등 정적 호스팅 배포 시에는 별도로 띄운 백엔드 주소를 가리켜야 한다.
 // TODO: 백엔드를 배포한 뒤 아래 BACKEND_URL을 실제 주소로 교체할 것 (예: 'https://nol-travel-innovation-backend.onrender.com')
-const BACKEND_URL = 'https://REPLACE_WITH_DEPLOYED_BACKEND_URL';
+const BACKEND_URL = 'https://nol-travel-innovation-backend.onrender.com';
 const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
   ? ''
   : BACKEND_URL;
