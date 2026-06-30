@@ -24,7 +24,7 @@ let COMPANION_TYPES_LIST = [];
 // ====== 축제 목록 API 로드 ======
 async function fetchPkgFestivals(){
   try {
-    const res = await fetch('/festivals');
+    const res = await fetch(`${API_BASE}/festivals`);
     if(!res.ok) throw new Error(res.status);
     const data = await res.json();
     if(!data.success || !Array.isArray(data.festivals)) throw new Error('format error');
@@ -60,7 +60,7 @@ async function fetchPkgFestivals(){
 
 // ====== METADATA FETCH ======
 async function fetchMetadata(){
-  const res = await fetch('/metadata');
+  const res = await fetch(`${API_BASE}/metadata`);
   if(!res.ok) throw new Error('metadata load fail');
   const data = await res.json();
   if(!data.success) throw new Error('metadata load fail');
@@ -479,7 +479,7 @@ async function submitPackage(){
       include_items:  pkgState.includeItems.length > 0 ? pkgState.includeItems : (isDayTrip() ? ['교통'] : ['교통','숙박']),
     };
 
-    const res  = await fetch('/stage1', {
+    const res  = await fetch(`${API_BASE}/stage1`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -618,7 +618,7 @@ async function submitStage2(){
   btn.innerHTML = `<span style="opacity:.7">추천 중...</span>`;
 
   try{
-    const res  = await fetch('/stage2/from-stage1', {
+    const res  = await fetch(`${API_BASE}/stage2/from-stage1`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ stage1_result: pkgState.stage1Result, budget_max: budgetMax }),
@@ -949,7 +949,7 @@ async function loadOriginCandidates(region){
   const og = document.getElementById('originGrid');
   og.innerHTML = `<div style="padding:24px 16px;text-align:center;color:var(--gray-400);font-size:13px;font-weight:600">불러오는 중...</div>`;
   try{
-    const res  = await fetch(`/origins?region=${encodeURIComponent(region)}`);
+    const res  = await fetch(`${API_BASE}/origins?region=${encodeURIComponent(region)}`);
     const data = await res.json();
     if(!data.success){ og.innerHTML = `<div style="padding:24px 16px;text-align:center;color:var(--accent-pink);font-size:13px;font-weight:600">출발지 조회 실패</div>`; return; }
     if(data.grouped && Object.keys(data.grouped).length > 0) renderOriginCandidatesGrouped(data.grouped);
